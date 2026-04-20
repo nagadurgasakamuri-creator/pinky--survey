@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Honest Opinion on Pinky</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+        .intro {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        label {
+            display: block;
+            margin: 20px 0 8px;
+            font-weight: bold;
+            color: #2d3748;
+        }
+        textarea, input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        textarea {
+            min-height: 80px;
+            font-family: inherit;
+        }
+        input[type="range"] {
+            height: 8px;
+        }
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #718096;
+            margin-top: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        #results {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        #shareLink {
+            background: #4299e1;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Your Honest Opinion on Pinky</h1>
+        <p class="intro">Pinky wants your real thoughts. Answer in your own words. Honest, fun, whatever. They'll read everything!</p>
+        
+        <form id="surveyForm">
+            <label>1. What are 3 words that best describe Pinky?</label>
+            <textarea id="q1" required></textarea>
+
+            <label>2. What's Pinky's strongest quality as a friend?</label>
+            <textarea id="q2" required></textarea>
+
+            <label>3. What does Pinky do that always makes you smile?</label>
+            <textarea id="q3" required></textarea>
+
+            <label>4. If Pinky was a superhero, what power would they have?</label>
+            <textarea id="q4" required></textarea>
+
+            <label>5. What's one thing you'd change about Pinky?</label>
+            <textarea id="q5" required></textarea>
+
+            <label>6. How would you rate your friendship with Pinky (1-10)? Why?</label>
+            <div>
+                <input type="range" id="q6score" min="1" max="10" value="5" required>
+                <div class="scale-labels">
+                    <span>1 (Meh)</span>
+                    <span>10 (Soulmates)</span>
+                </div>
+            </div>
+            <textarea id="q6explain" required style="margin-top: 10px;"></textarea>
+
+            <label>7. What's your favorite memory with Pinky?</label>
+            <textarea id="q7" required></textarea>
+
+            <label>8. What's Pinky's weirdest habit you've noticed?</label>
+            <textarea id="q8" required></textarea>
+
+            <label>9. If you could give Pinky one piece of advice, what is it?</label>
+            <textarea id="q9" required></textarea>
+
+            <label>10. What food does Pinky remind you of and why?</label>
+            <textarea id="q10" required></textarea>
+
+            <label>11. Describe your friendship with Pinky in one sentence.</label>
+            <textarea id="q11" required></textarea>
+
+            <label>12. Any secret thoughts about Pinky?</label>
+            <textarea id="q12" required></textarea>
+
+            <button type="submit">Send to Pinky!</button>
+        </form>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('surveyForm');
+        const resultsDiv = document.getElementById('results');
+        const q6score = document.getElementById('q6score');
+        const q6explain = document.getElementById('q6explain');
+
+        q6score.addEventListener('input', function() {
+            q6explain.placeholder = `Why ${this.value}/10?`;
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const responses = {
+                q1: document.getElementById('q1').value,
+                q2: document.getElementById('q2').value,
+                q3: document.getElementById('q3').value,
+                q4: document.getElementById('q4').value,
+                q5: document.getElementById('q5').value,
+                q6score: q6score.value,
+                q6explain: document.getElementById('q6explain').value,
+                q7: document.getElementById('q7').value,
+                q8: document.getElementById('q8').value,
+                q9: document.getElementById('q9').value,
+                q10: document.getElementById('q10').value,
+                q11: document.getElementById('q11').value,
+                q12: document.getElementById('q12').value,
+                timestamp: new Date().toLocaleString()
+            };
+
+            const allResponses = JSON.parse(localStorage.getItem('pinkySurvey12') || '[]');
+            allResponses.push(responses);
+            localStorage.setItem('pinkySurvey12', JSON.stringify(allResponses));
+
+            resultsDiv.innerHTML = `
+                <h2>Done! 🎉</h2>
+                <p>Pinky will see this. <strong>View responses:</strong></p>
+                <a id="shareLink" href="#view" onclick="showResults()">Show All Answers</a>
+                <p style="font-size: 14px; color: #718096; margin-top: 20px;">Share this page with Pinky</p>
+            `;
+            resultsDiv.style.display = 'block';
+            form.style.display = 'none';
+        });
+
+        function showResults() {
+            const allResponses = JSON.parse(localStorage.getItem('pinkySurvey12') || '[]');
+            if (allResponses.length === 0) {
+                alert('No answers yet!');
+                return;
+            }
+            
+            let html = '<h3>Pinky\'s Opinions:</h3>';
+            allResponses.forEach((resp, i) => {
+                html += `
+                    <div style="border: 1px solid #e2e8f0; padding: 20px; margin: 20px 0; border-radius: 10px; background: #f7fafc;">
+                        <h4>Response ${i+1} - ${resp.timestamp}</h4>
+                        <p><strong>1.</strong> ${resp.q1}</p>
+                        <p><strong>2.</strong> ${resp.q2}</p>
+                        <p><strong>3.</strong> ${resp.q3}</p>
+                        <p><strong>4.</strong> ${resp.q4}</p>
+                        <p><strong>5.</strong> ${resp.q5}</p>
+                        <p><strong>6.</strong> ${resp.q6score}/10 - ${resp.q6explain}</p>
+                        <p><strong>7.</strong> ${resp.q7}</p>
+                        <p><strong>8.</strong> ${resp.q8}</p>
+                        <p><strong>9.</strong> ${resp.q9}</p>
+                        <p><strong>10.</strong> ${resp.q10}</p>
+                        <p><strong>11.</strong> ${resp.q11}</p>
+                        <p><strong>12.</strong> ${resp.q12}</p>
+                    </div>
+                `;
+            });
+            resultsDiv.innerHTML = html + '<button onclick="location.reload()">New Response</button>';
+        }
+    </script>
+</body>
+</html>
